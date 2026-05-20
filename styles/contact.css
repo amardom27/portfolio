@@ -1,0 +1,151 @@
+/* CONTACT */
+.contact-section {
+    position: relative;
+}
+
+.contact-content {
+    max-width: 1000px;
+}
+
+.contact-header {
+    margin-bottom: 4rem;
+}
+
+.contact-header h3 {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    line-height: 0.95;
+    letter-spacing: -3px;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    max-width: 700px;
+}
+
+.contact-description {
+    max-width: 620px;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--text-secondary);
+}
+
+.contact-card {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 3rem;
+
+    padding-top: 2rem;
+
+    border-top: 1px solid var(--surface-border);
+}
+
+.contact-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-email {
+    position: relative;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    color: var(--text);
+    text-decoration: none;
+    width: fit-content;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.contact-email::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 1px;
+    background: var(--text);
+    transform: scaleX(0.3);
+    transform-origin: left;
+    opacity: 0.5;
+    transition: transform 0.35s ease;
+}
+
+.contact-email:hover {
+    opacity: 0.75;
+}
+
+.contact-email:hover::after {
+    transform: scaleX(1);
+}
+
+.contact-status {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.contact-links a {
+    position: relative;
+
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.contact-links a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+
+    width: 100%;
+    height: 1px;
+
+    background: currentColor;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.3s ease;
+}
+
+.contact-links a:hover {
+    color: var(--text);
+    transform: translateX(-4px);
+}
+
+.contact-links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+    .contact-header h2 {
+        letter-spacing: -2px;
+    }
+
+    .contact-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .contact-links {
+        align-items: flex-start;
+    }
+
+    .contact-email {
+        word-break: break-word;
+    }
+}

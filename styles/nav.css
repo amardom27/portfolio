@@ -1,0 +1,69 @@
+.floating-nav {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem;
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+}
+
+.pill-indicator {
+    position: absolute;
+    height: calc(100% - 0.4rem);
+    top: 0.2rem;
+    left: 0;
+    width: 80px;
+    background: #111111;
+    border-radius: 999px;
+    z-index: 0;
+    transition:
+        transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.floating-nav a {
+    position: relative;
+    z-index: 1;
+    padding: 0.4rem 3rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: opacity 0.25s ease;
+}
+
+.floating-nav a:hover {
+    opacity: 0.7;
+}
+
+.floating-nav a.active {
+    color: #ffffff;
+}
+
+
+@media (max-width: 768px) {
+
+    .floating-nav {
+        width: calc(100% - 2rem);
+        justify-content: center;
+        overflow-x: auto;
+    }
+
+    .floating-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+}

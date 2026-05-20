@@ -1,0 +1,96 @@
+.stack-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.stack-item {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 1rem 1.2rem;
+
+    border-radius: 16px;
+    border: 1px solid var(--surface-border);
+    background: var(--surface);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border 0.35s ease,
+        background 0.35s ease;
+}
+
+.stack-item:hover {
+    transform: translateY(-4px);
+}
+
+.stack-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid var(--surface-border);
+
+    transition:
+        transform 0.35s ease,
+        background 0.35s ease;
+}
+
+.stack-icon svg {
+    width: 22px;
+    height: 22px;
+
+    color: var(--text-secondary);
+    transition: color 0.35s ease, transform 0.35s ease;
+}
+
+.stack-item:hover .stack-icon {
+    transform: scale(1.08);
+}
+
+.stack-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.stack-name {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.stack-role {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* SISTEMA DE COLORES POR TECH */
+
+/* REACT */
+.stack-react {
+    --tech-color: #61dafb;
+}
+
+.stack-react:hover {
+    border-color: color-mix(in srgb, var(--tech-color) 35%, transparent);
+}
+
+.stack-react:hover .stack-icon svg {
+    color: var(--tech-color);
+}
+
+/* fondo sutil opcional */
+.stack-react:hover .stack-icon {
+    background: color-mix(in srgb, var(--tech-color) 10%, transparent);
+}

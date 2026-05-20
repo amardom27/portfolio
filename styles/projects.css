@@ -1,0 +1,138 @@
+.project-featured {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.project-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 24px;
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+
+    transition: transform 0.35s ease, border 0.35s ease;
+}
+
+.project-link:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+.project-image {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transform: scale(1.05);
+    transition: transform 0.6s ease;
+}
+
+.project-link:hover .project-image img {
+    transform: scale(1.12);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.25));
+    opacity: 0.6;
+    transition: opacity 0.4s ease;
+}
+
+.project-link:hover .image-overlay {
+    opacity: 0.3;
+}
+
+.project-content {
+    padding: 2rem;
+}
+
+.project-meta {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.project-content h3 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+}
+
+.project-content p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    max-width: 700px;
+}
+
+.project-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.project-tags span {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+
+    border: 1px solid var(--surface-border);
+    color: var(--text-secondary);
+
+    transition: all 0.2s ease;
+}
+
+.project-link:hover .project-tags span {
+    border-color: var(--text);
+}
+
+.project-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    font-size: 0.95rem;
+    color: var(--text);
+
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.project-link:hover .project-cta {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+
+    .project-image {
+        height: 220px;
+    }
+
+    .project-content {
+        text-align: center;
+    }
+
+    .project-tags {
+        justify-content: center;
+    }
+
+    .project-cta {
+        justify-content: center;
+    }
+}
