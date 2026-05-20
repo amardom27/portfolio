@@ -1,11 +1,4 @@
 /* STACK */
-.stack-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
-}
-
 .stack-group {
     margin-top: 2.5rem;
 }
@@ -37,8 +30,14 @@
     opacity: 0.6;
 }
 
+.stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
 .stack-item {
-    height: 100%;
+    flex: 0 1 calc(33.333% - 1rem);
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -54,6 +53,7 @@
         border-color 0.35s ease,
         background 0.35s ease;
 }
+
 
 .stack-item:hover {
     transform: translateY(-3px);
@@ -76,10 +76,6 @@
     display: block;
 }
 
-.stack-item:hover .stack-icon {
-    transform: scale(1.06);
-}
-
 .stack-text {
     display: flex;
     flex-direction: column;
@@ -100,29 +96,64 @@
     --tech-color: var(--text-secondary);
 }
 
-/* React */
 .stack-item[data-tech="react"] {
     --tech-color: #61dafb;
 }
 
-/* Node */
+.stack-item[data-tech="typescript"] {
+    --tech-color: #3178c6;
+}
+
+.stack-item[data-tech="javascript"] {
+    --tech-color: #f7df1e;
+}
+
 .stack-item[data-tech="node"] {
     --tech-color: #3c873a;
 }
 
-/* PostgreSQL */
+.stack-item[data-tech="php"] {
+    --tech-color: #777bb4;
+}
+
+.stack-item[data-tech="java"] {
+    --tech-color: #f89820;
+}
+
+.stack-item[data-tech="mysql"] {
+    --tech-color: #00758f;
+}
+
 .stack-item[data-tech="postgres"] {
     --tech-color: #336791;
 }
 
-/* Next.js */
-.stack-item[data-tech="next"] {
-    --tech-color: #ffffff;
+.stack-item[data-tech="docker"] {
+    --tech-color: #2496ed;
 }
 
-/* TypeScript */
-.stack-item[data-tech="typescript"] {
-    --tech-color: #3178c6;
+.stack-item[data-tech="git"] {
+    --tech-color: #f1502f;
+}
+
+.stack-item[data-tech="spanish"] {
+    --tech-color: #ff3b30;
+}
+
+.stack-item[data-tech="english"] {
+    --tech-color: #34c759;
+}
+
+.stack-item[data-tech="teamwork"] {
+    --tech-color: #007aff;
+}
+
+.stack-item[data-tech="problem-solving"] {
+    --tech-color: #ff9500;
+}
+
+.stack-item[data-tech="learning"] {
+    --tech-color: #af52de;
 }
 
 .stack-item:hover {
@@ -153,4 +184,17 @@
 
 .stack-item:hover::after {
     opacity: 1;
+}
+
+/* MOBILE */
+@media (max-width: 1024px) {
+    .stack-item {
+        flex: 1 1 calc(50% - 1rem);
+    }
+}
+
+@media (max-width: 640px) {
+    .stack-item {
+        flex: 1 1 100%;
+    }
 }
