@@ -1,0 +1,114 @@
+/* AWARDS */
+.awards-list {
+    display: flex;
+    flex-direction: column;
+    margin-top: 2rem;
+}
+
+.award-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2.5rem;
+    padding: 2rem 2rem;
+    border-bottom: 1px solid var(--surface-border);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    transition: transform 0.25s ease;
+}
+
+.award-item:hover {
+    transform: translateX(4px);
+}
+
+.award-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.02);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.award-item:hover::after {
+    opacity: 1;
+}
+
+.award-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.award-year {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.award-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.award-item:hover .award-icon {
+    transform: scale(1.1);
+    color: var(--text);
+}
+
+.award-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.award-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.award-header h3 {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin: 0;
+    letter-spacing: -0.3px;
+}
+
+.award-tag {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+
+    border-radius: 999px;
+
+    border: 1px solid var(--surface-border);
+    color: var(--text-secondary);
+
+    white-space: nowrap;
+}
+
+.award-content p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 780px;
+}
+
+@media (max-width: 768px) {
+    .award-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .award-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
