@@ -36,7 +36,6 @@
     border-bottom: none;
 }
 
-/* subtle node (timeline dot) */
 .experience-item::before {
     content: "";
     position: absolute;
