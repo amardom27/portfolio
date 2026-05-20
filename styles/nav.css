@@ -5,65 +5,71 @@
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem;
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    gap: 0.35rem;
+    padding: 0.35rem;
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 999px;
-    box-shadow:
-        0 12px 35px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
     z-index: 10;
+    will-change: transform;
 }
 
+/* pill */
 .pill-indicator {
     position: absolute;
     height: calc(100% - 0.4rem);
     top: 0.2rem;
     left: 0;
     width: 80px;
-    background: #111111;
+    background: rgba(17, 17, 17, 0.95);
     border-radius: 999px;
     z-index: 0;
+
+    transform: translate3d(0, 0, 0);
     transition:
-        transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-        width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.25);
+        transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1),
+        width 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
 }
 
 .floating-nav a {
     position: relative;
     z-index: 1;
-    padding: 0.4rem 3rem;
+    padding: 0.4rem 2.5rem;
     border-radius: 999px;
     text-decoration: none;
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 500;
     color: var(--text);
-    transition: opacity 0.25s ease;
+    white-space: nowrap;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
 }
 
 .floating-nav a:hover {
-    opacity: 0.7;
+    opacity: 0.75;
+    transform: translateY(-1px);
 }
 
 .floating-nav a.active {
     color: #ffffff;
 }
 
-
+/* MOBILE */
 @media (max-width: 768px) {
-
     .floating-nav {
         width: calc(100% - 2rem);
         justify-content: center;
         overflow-x: auto;
+        scrollbar-width: none;
     }
 
     .floating-nav::-webkit-scrollbar {
         display: none;
     }
-
 }
