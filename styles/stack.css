@@ -1,3 +1,4 @@
+/* STACK */
 .stack-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -5,58 +6,78 @@
     margin-top: 2rem;
 }
 
+.stack-group {
+    margin-top: 2.5rem;
+}
+
+.stack-group:first-of-type {
+    margin-top: 2rem;
+}
+
+.stack-category {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: var(--text-secondary);
+    opacity: 0.8;
+
+    margin-bottom: 1rem;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stack-category::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--surface-border);
+    opacity: 0.6;
+}
+
 .stack-item {
     height: 100%;
     display: flex;
     align-items: center;
     gap: 1rem;
-
     padding: 1rem 1.2rem;
-
     border-radius: 16px;
     border: 1px solid var(--surface-border);
     background: var(--surface);
-
     cursor: pointer;
-
+    position: relative;
+    overflow: hidden;
     transition:
         transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-        border 0.35s ease,
+        border-color 0.35s ease,
         background 0.35s ease;
 }
 
 .stack-item:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
 }
 
 .stack-icon {
     width: 42px;
     height: 42px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 12px;
-
-    background: rgba(0, 0, 0, 0.04);
+    background: rgba(0, 0, 0, 0.03);
     border: 1px solid var(--surface-border);
-
-    transition:
-        transform 0.35s ease,
-        background 0.35s ease;
 }
 
 .stack-icon svg {
     width: 22px;
     height: 22px;
-
-    color: var(--text-secondary);
-    transition: color 0.35s ease, transform 0.35s ease;
+    display: block;
 }
 
 .stack-item:hover .stack-icon {
-    transform: scale(1.08);
+    transform: scale(1.06);
 }
 
 .stack-text {
@@ -66,7 +87,7 @@
 
 .stack-name {
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 520;
     color: var(--text);
 }
 
@@ -75,22 +96,61 @@
     color: var(--text-secondary);
 }
 
-/* SISTEMA DE COLORES POR TECH */
+.stack-item {
+    --tech-color: var(--text-secondary);
+}
 
-/* REACT */
-.stack-react {
+/* React */
+.stack-item[data-tech="react"] {
     --tech-color: #61dafb;
 }
 
-.stack-react:hover {
-    border-color: color-mix(in srgb, var(--tech-color) 35%, transparent);
+/* Node */
+.stack-item[data-tech="node"] {
+    --tech-color: #3c873a;
 }
 
-.stack-react:hover .stack-icon svg {
+/* PostgreSQL */
+.stack-item[data-tech="postgres"] {
+    --tech-color: #336791;
+}
+
+/* Next.js */
+.stack-item[data-tech="next"] {
+    --tech-color: #ffffff;
+}
+
+/* TypeScript */
+.stack-item[data-tech="typescript"] {
+    --tech-color: #3178c6;
+}
+
+.stack-item:hover {
+    border-color: color-mix(in srgb, var(--tech-color) 35%, transparent);
+    background: color-mix(in srgb, var(--tech-color) 4%, var(--surface));
+}
+
+.stack-item:hover .stack-icon {
+    background: color-mix(in srgb, var(--tech-color) 10%, transparent);
+}
+
+.stack-item:hover .stack-icon svg {
     color: var(--tech-color);
 }
 
-/* fondo sutil opcional */
-.stack-react:hover .stack-icon {
-    background: color-mix(in srgb, var(--tech-color) 10%, transparent);
+.stack-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    pointer-events: none;
+
+    opacity: 0;
+    transition: opacity 0.35s ease;
+
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--tech-color) 20%, transparent);
+}
+
+.stack-item:hover::after {
+    opacity: 1;
 }
